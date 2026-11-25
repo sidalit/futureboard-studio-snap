@@ -100,17 +100,22 @@ parts:
     prime:
       - -*
 
+  # microsoft/onnxruntime's GitHub releases are gone; its NuGet package
+  # holds the same libraries.
   onnxruntime:
-    plugin: dump
-    source: https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-linux-x64-1.23.2.tgz
-    source-checksum: sha256/1fa4dcaef22f6f7d5cd81b28c2800414350c10116f5fdd46a2160082551c5f9b
-    organize:
-      lib: opt/futureboard-studio
-      LICENSE: usr/share/doc/futureboard-studio/onnxruntime/LICENSE
-      ThirdPartyNotices.txt: usr/share/doc/futureboard-studio/onnxruntime/ThirdPartyNotices.txt
-    stage:
-      - opt/futureboard-studio/*.so*
-      - usr/share/doc/futureboard-studio/onnxruntime
+    plugin: nil
+    source: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.23.2/microsoft.ml.onnxruntime.1.23.2.nupkg
+    source-type: zip
+    source-checksum: sha256/25fe172f7fcdf34f2b5b02c8b997f6b88abc282956849d4af4335af23d0c4e4a
+    override-build: |
+      native=runtimes/linux-x64/native
+      lib="$CRAFT_PART_INSTALL/opt/futureboard-studio"
+      install -Dm755 "$native/libonnxruntime.so" "$lib/libonnxruntime.so.1.23.2"
+      ln -s libonnxruntime.so.1.23.2 "$lib/libonnxruntime.so.1"
+      ln -s libonnxruntime.so.1 "$lib/libonnxruntime.so"
+      install -m755 "$native/libonnxruntime_providers_shared.so" "$lib/"
+      install -Dm644 -t "$CRAFT_PART_INSTALL/usr/share/doc/futureboard-studio/onnxruntime" \
+        LICENSE ThirdPartyNotices.txt
 
   futureboard-studio:
     plugin: rust
