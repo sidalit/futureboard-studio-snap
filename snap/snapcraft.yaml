@@ -9,6 +9,10 @@ description: |
   for recording, arranging, mixing and editing audio and MIDI. It includes
   built-in instruments and effects, a soundfont player, audio repair, stem
   extraction, and native VST3 and CLAP plugin hosting.
+
+  To record audio from your sound input, connect:
+
+     sudo snap connect futureboard-studio:audio-record
 license: MIT
 grade: stable
 confinement: strict
