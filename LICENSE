@@ -21,5 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers only the snap packaging files in this repository.
-Futureboard Studio, its dependencies and the base snap keep their own licenses.
+Futureboard Studio itself, its dependencies and the base snap keep their own licenses.
 The upstream Futureboard Studio icon and upstream code in patches are not covered by this packaging license.
