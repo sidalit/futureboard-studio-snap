@@ -8,11 +8,24 @@ description: |
   Futureboard Studio Community Edition is a native digital audio workstation
   for recording, arranging, mixing and editing audio and MIDI. It includes
   built-in instruments and effects, a soundfont player, audio repair, stem
-  extraction, and native VST3 and CLAP plugin hosting.
+  extraction, and VST3 and CLAP plugin hosting.
 
-  To record audio from your sound input, connect:
+  **Getting started**
+
+  Open Futureboard Studio from your application menu and choose your audio and
+  MIDI devices. To add plugins, put them in a visible folder such as
+  ~/Music/Plugins and add it to the plugin scan paths.
+
+  **Access**
+
+  Futureboard Studio can open files in your home directory. Plugins installed
+  on your system are unavailable. To record audio, run:
 
      sudo snap connect futureboard-studio:audio-record
+
+  To use audio and MIDI hardware directly, run:
+
+     sudo snap connect futureboard-studio:alsa
 license: MIT
 grade: stable
 confinement: strict
